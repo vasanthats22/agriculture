@@ -1,0 +1,98 @@
+<!-- PAGE LOADER -->
+<div id="loader">
+  <div class="loader-content">
+    <h1>🌱 AGRICULTURE</h1>
+    <p>Loading Smart Agriculture Industry...</p>
+    <div class="loader-bar"></div>
+  </div>
+</div>
+
+
+/* ================= PAGE LOADER ================= */
+#loader{
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #0c3b1f, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.loader-content{
+  text-align: center;
+  color: #9dff6c;
+  animation: fadeIn 1.2s ease;
+}
+
+.loader-content h1{
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: glow 1.5s infinite alternate;
+}
+
+.loader-content p{
+  font-size: 1.1rem;
+  color: #d9ffd9;
+  margin-bottom: 25px;
+}
+
+/* Loader bar */
+.loader-bar{
+  width: 220px;
+  height: 6px;
+  background: #1b3b1a;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-bar::after{
+  content: "";
+  position: absolute;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: #9dff6c;
+  animation: loadingMove 1.2s infinite;
+}
+
+/* Animations */
+@keyframes loadingMove{
+  from{ left: -40%; }
+  to{ left: 100%; }
+}
+
+@keyframes fadeIn{
+  from{ opacity: 0; transform: scale(0.9); }
+  to{ opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow{
+  from{ text-shadow: 0 0 10px #9dff6c; }
+  to{ text-shadow: 0 0 30px #9dff6c; }
+}
+
+/* Mobile fix */
+@media(max-width:768px){
+  .loader-content h1{
+    font-size: 2.2rem;
+  }
+}
+
+
+<script>
+  function loading(){
+    document.body.style.overflow = "hidden";
+
+    setTimeout(() => {
+      const loader = document.getElementById("loader");
+      loader.style.opacity = "0";
+      loader.style.visibility = "hidden";
+      document.body.style.overflow = "auto";
+    }, 1500); // loader duration
+  }
+
+  window.addEventListener("load", loading);
+</script>

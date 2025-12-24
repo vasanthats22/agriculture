@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agriculture Video Hero</title>
+
+<style>
+/* ================= RESET ================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, sans-serif;
+}
+
+body{
+  overflow-x:hidden;
+}
+
+/* ================= HERO ================= */
+.video-hero{
+  position:relative;
+  height:100vh;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* ================= VIDEO ================= */
+.bg-video{
+  position:absolute;
+  top:50%;
+  left:50%;
+  min-width:100%;
+  min-height:100%;
+  transform:translate(-50%, -50%);
+  object-fit:cover;
+  z-index:-2;
+}
+
+/* ================= OVERLAY ================= */
+.video-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(
+    rgba(0,50,25,.75),
+    rgba(0,0,0,.6)
+  );
+  z-index:-1;
+}
+
+/* ================= CONTENT ================= */
+.hero-content{
+  max-width:850px;
+  text-align:center;
+  color:#fff;
+  padding:20px;
+}
+
+/* BADGE */
+.badge{
+  display:inline-block;
+  padding:8px 20px;
+  border-radius:30px;
+  background:rgba(255,255,255,.15);
+  font-size:14px;
+  margin-bottom:20px;
+  animation:fadeDown 1s ease forwards;
+}
+
+/* ================= H1 ANIMATION ================= */
+.hero-content h1{
+  font-size:3.2rem;
+  line-height:1.2;
+  margin-bottom:20px;
+  overflow:hidden;
+}
+
+.hero-content h1 span{
+  color:#9dff6c;
+}
+
+/* Split animation */
+.hero-content h1 .line{
+  display:block;
+  transform:translateY(120%);
+  animation:textReveal 1s ease forwards;
+}
+
+.hero-content h1 .line:nth-child(1){
+  animation-delay:0.4s;
+}
+.hero-content h1 .line:nth-child(2){
+  animation-delay:0.7s;
+}
+
+/* TEXT */
+.hero-content p{
+  font-size:18px;
+  opacity:0;
+  margin-bottom:35px;
+  animation:fadeUp 1s ease forwards;
+  animation-delay:1s;
+}
+
+/* ================= BUTTONS ================= */
+.btn-group{
+  display:flex;
+  justify-content:center;
+  gap:15px;
+  flex-wrap:wrap;
+  opacity:0;
+  animation:fadeUp 1s ease forwards;
+  animation-delay:1.4s;
+}
+
+.btn{
+  position:relative;
+  padding:14px 34px;
+  border-radius:40px;
+  text-decoration:none;
+  font-size:16px;
+  font-weight:600;
+  cursor:pointer;
+  overflow:hidden;
+  transition:.3s;
+}
+
+/* Button styles */
+.primary{
+  background:#9dff6c;
+  color:#003c1e;
+  animation:pulse 2.5s infinite;
+}
+
+.secondary{
+  border:2px solid #fff;
+  color:#fff;
+}
+
+/* Hover lift */
+.btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* Shine */
+.btn::after{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-120%;
+  width:100%;
+  height:100%;
+  background:rgba(255,255,255,0.35);
+  transform:skewX(-25deg);
+}
+
+.btn:hover::after{
+  left:120%;
+  transition:0.6s;
+}
+
+/* ================= SOUND TOGGLE ================= */
+.sound-btn{
+  position:absolute;
+  top:20px;
+  right:20px;
+  background:rgba(0,0,0,.5);
+  color:#fff;
+  border:none;
+  padding:10px 14px;
+  border-radius:50%;
+  font-size:18px;
+  cursor:pointer;
+}
+
+/* ================= SCROLL INDICATOR ================= */
+.scroll-indicator{
+  position:absolute;
+  bottom:30px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.scroll-indicator span{
+  display:block;
+  width:24px;
+  height:40px;
+  border:2px solid #fff;
+  border-radius:20px;
+  position:relative;
+}
+
+.scroll-indicator span::before{
+  content:"";
+  position:absolute;
+  top:8px;
+  left:50%;
+  width:6px;
+  height:6px;
+  background:#fff;
+  border-radius:50%;
+  transform:translateX(-50%);
+  animation:scrollMove 1.5s infinite;
+}
+
+/* ================= ANIMATIONS ================= */
+@keyframes textReveal{
+  to{
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(30px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeDown{
+  from{
+    opacity:0;
+    transform:translateY(-20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes pulse{
+  0%{
+    box-shadow:0 0 0 0 rgba(157,255,108,0.6);
+  }
+  70%{
+    box-shadow:0 0 0 18px rgba(157,255,108,0);
+  }
+  100%{
+    box-shadow:0 0 0 0 rgba(157,255,108,0);
+  }
+}
+
+@keyframes scrollMove{
+  0%{ opacity:0; top:8px; }
+  50%{ opacity:1; }
+  100%{ opacity:0; top:22px; }
+}
+
+/* ================= RESPONSIVE ================= */
+@media(max-width:768px){
+  .hero-content h1{
+    font-size:2.2rem;
+  }
+  .hero-content p{
+    font-size:16px;
+  }
+}
+
+/* SECTION LAYOUT */
+.agriculture-marquee {
+  width: 100%;
+  overflow: hidden;
+  background: #e6f7e6; /* light green */
+  padding: 60px 0;
+  display: flex;
+  align-items: center;
+}
+
+/* MARQUEE CONTAINER */
+.marquee {
+  width: 100%;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeAnim 20s linear infinite;
+}
+
+/* HEADING STYLE */
+.marquee-track h1 {
+  font-size: 3rem;
+  color: #3c6b40;
+  font-weight: bold;
+  margin: 0 50px; /* spacing between repeated headings */
+  white-space: nowrap;
+  text-shadow: 1px 1px 5px rgba(0,0,0,0.1);
+  transform: scale(1);
+  animation: glowPulse 2s ease-in-out infinite alternate;
+}
+
+/* MARQUEE ANIMATION WITH SMOOTH PAUSE */
+@keyframes marqueeAnim {
+  0% { transform: translateX(0); }
+  80% { transform: translateX(-50%); }
+  90% { transform: translateX(-50%); } /* pause at end */
+  100% { transform: translateX(0); }  /* reset */
+}
+
+/* GLOW PULSE EFFECT */
+@keyframes glowPulse {
+  0% { color: #3c6b40; text-shadow: 0 0 5px #9dff6c; transform: scale(1); }
+  50% { color: #2a4d2a; text-shadow: 0 0 15px #9dff6c; transform: scale(1.05); }
+  100% { color: #3c6b40; text-shadow: 0 0 5px #9dff6c; transform: scale(1); }
+}
+
+/* HOVER INTERACTION */
+.marquee-track h1:hover {
+  transform: scale(1.1);
+  color: #1b3b1a;
+  text-shadow: 0 0 20px #9dff6c;
+  transition: all 0.3s ease;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .marquee-track h1{
+    font-size: 2rem;
+  }
+}
+
+
+</style>
+</head>
+
+<body>
+
+<section class="video-hero">
+
+  <!-- Video -->
+  <video class="bg-video" autoplay muted loop playsinline>
+    <source src="agriculture.mp4" type="video/mp4">
+  </video>
+
+  <!-- Overlay -->
+  <div class="video-overlay"></div>
+
+  <!-- Sound Button -->
+  <button class="sound-btn" id="soundBtn">🔇</button>
+
+  <!-- Content -->
+  <div class="hero-content">
+    <span class="badge">Nature-Friendly Living Starts Here</span>
+
+    <h1>
+      <span class="line">Grow It Yourself –</span>
+      <span class="line">The <span>Organic</span> Way</span>
+    </h1>
+
+    <p>
+      Empowering agriculture with sustainable farming
+      and modern technology for a better future.
+    </p>
+
+    <div class="btn-group">
+      <a href="#" class="btn primary">Get Started</a>
+      <a href="#" class="btn secondary">Contact Us</a>
+    </div>
+  </div>
+
+  <!-- Scroll Indicator -->
+  <div class="scroll-indicator">
+    <span></span>
+  </div>
+
+</section>
+<section class="agriculture-marquee">
+  <div class="marquee">
+    <div class="marquee-track">
+      <h1>Welcome to the Agriculture Industry – Farming, Crops, Innovation, Sustainability, AgriTech</h1>
+      <h1>Welcome to the Agriculture Industry – Farming, Crops, Innovation, Sustainability, AgriTech</h1>
+    </div>
+  </div>
+</section>
+
+
+<script>
+const video = document.querySelector('.bg-video');
+const soundBtn = document.getElementById('soundBtn');
+
+soundBtn.addEventListener('click', () => {
+  video.muted = !video.muted;
+  soundBtn.textContent = video.muted ? '🔇' : '🔊';
+});
+
+video.play().catch(()=>{});
+</script>
+
+</body>
+</html>

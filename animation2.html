@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <section class="home7-reviews">
+  <div class="home7-container">
+    <h2 class="home7-title">Customer Feedback</h2>
+    <p class="home7-subtitle">Hear how we are transforming modern agriculture</p>
+
+    <div class="home7-cards">
+      <div class="home7-card">
+        <p>"Smart AgriTech solutions improved our farm efficiency dramatically. Highly recommended!"</p>
+        <div class="home7-stars">⭐️⭐️⭐️⭐️⭐️</div>
+      </div>
+
+      <div class="home7-card">
+        <p>"The analytics tools and automation features have saved us time and increased yield."</p>
+        <div class="home7-stars">⭐️⭐️⭐️⭐️⭐️</div>
+      </div>
+
+      <div class="home7-card">
+        <p>"Real-time monitoring and insights help us make smarter decisions every day."</p>
+        <div class="home7-stars">⭐️⭐️⭐️⭐️⭐️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+/* ================= HOME7 CLEAN REVIEW ================= */
+.home7-reviews{
+  padding:120px 20px;
+  background:linear-gradient(120deg,#e6f7e6,#f0fff0);
+  text-align:center;
+  overflow:hidden;
+}
+
+.home7-title{
+  font-size:2.8rem;
+  margin-bottom:10px;
+  opacity:0;
+  transform:translateY(40px);
+  animation:slideFadeIn 1s forwards;
+}
+
+.home7-subtitle{
+  font-size:1.3rem;
+  margin-bottom:50px;
+  opacity:0;
+  transform:translateY(20px);
+  animation:slideFadeIn 1s forwards 0.3s;
+}
+
+.home7-cards{
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+  align-items:center;
+}
+
+.home7-card{
+  width:100%;
+  max-width:600px;
+  background:#fff;
+  padding:35px 25px;
+  border-radius:25px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.1);
+  font-size:1.1rem;
+  line-height:1.6;
+  opacity:0;
+  transform:translateY(60px) scale(0.9);
+  transition:0.8s cubic-bezier(.68,-0.55,.27,1.55);
+  position:relative;
+  overflow:hidden;
+}
+
+/* Floating stars animation */
+.home7-stars{
+  margin-top:15px;
+  font-size:1.2rem;
+  display:inline-block;
+  animation:floatStars 2s ease-in-out infinite alternate;
+}
+
+@keyframes slideFadeIn{
+  0% {opacity:0; transform:translateY(40px);}
+  100% {opacity:1; transform:translateY(0);}
+}
+
+@keyframes floatStars{
+  0% {transform:translateY(0);}
+  50% {transform:translateY(-5px);}
+  100% {transform:translateY(0);}
+}
+
+/* Card hover effect */
+.home7-card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 35px 70px rgba(0,0,0,0.2);
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .home7-title{ font-size:2rem; }
+  .home7-subtitle{ font-size:1.1rem; }
+  .home7-card{ width:100%; max-width:350px; }
+}
+</style>
+
+<script>
+const reviewObserver = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'translateY(0) scale(1)';
+    }
+  });
+},{threshold:0.3});
+
+document.querySelectorAll('.home7-title,.home7-subtitle,.home7-card').forEach(el=>reviewObserver.observe(el));
+</script>
+
+</body>
+</html>

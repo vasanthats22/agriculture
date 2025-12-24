@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgriTech Hero</title>
+
+<style>
+/* RESET */
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial, sans-serif;}
+
+/* BODY FIX (NO FLEX HERE ❌) */
+body{
+  background:#000;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+/* loader */
+
+/* ================= PAGE LOADER ================= */
+#loader{
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle, #0c3b1f, #000);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  transition: opacity 1s ease, visibility 1s ease;
+}
+
+.loader-content{
+  text-align: center;
+  color: #9dff6c;
+  animation: fadeIn 1.2s ease;
+}
+
+.loader-content h1{
+  font-size: 3rem;
+  margin-bottom: 10px;
+  animation: glow 1.5s infinite alternate;
+}
+
+.loader-content p{
+  font-size: 1.1rem;
+  color: #d9ffd9;
+  margin-bottom: 25px;
+}
+
+/* Loader bar */
+.loader-bar{
+  width: 220px;
+  height: 6px;
+  background: #1b3b1a;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-bar::after{
+  content: "";
+  position: absolute;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: #9dff6c;
+  animation: loadingMove 1.2s infinite;
+}
+
+/* Animations */
+@keyframes loadingMove{
+  from{ left: -40%; }
+  to{ left: 100%; }
+}
+
+@keyframes fadeIn{
+  from{ opacity: 0; transform: scale(0.9); }
+  to{ opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow{
+  from{ text-shadow: 0 0 10px #9dff6c; }
+  to{ text-shadow: 0 0 30px #9dff6c; }
+}
+
+/* Mobile fix */
+@media(max-width:768px){
+  .loader-content h1{
+    font-size: 2.2rem;
+  }
+}
+
+/* HERO WRAPPER (CENTER ONLY HERO ✅) */
+.hero-wrapper{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* HERO */
+.hero{
+  position:relative;
+  width:95%;
+  height:90vh;
+  border-radius:24px;
+  overflow:hidden;
+  border:2px solid rgba(255,255,255,.15);
+  box-shadow:0 60px 140px rgba(0,0,0,.95);
+}
+
+/* BACKGROUND */
+.hero-bg{
+  position:absolute;
+  inset:0;
+  background:url("agri1.webp") center/cover no-repeat;
+  animation:bgCinema 24s ease-in-out infinite alternate;
+}
+.hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,rgba(0,0,0,.8),rgba(0,0,0,.3));
+  backdrop-filter:blur(12px);
+}
+
+/* CONTENT */
+.hero-content{
+  position:relative;
+  z-index:2;
+  height:100%;
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  align-items:center;
+  padding:90px;
+  color:#fff;
+}
+
+/* TEXT */
+.hero-text h1{
+  font-size:4.4rem;
+  line-height:1.05;
+}
+.hero-text h1 span{
+  display:block;
+  transform:translateY(180%);
+  animation:titleReveal 1.6s cubic-bezier(.15,.9,.2,1) forwards;
+}
+.hero-text h1 span:nth-child(2){animation-delay:.5s;}
+
+.hero-text p{
+  margin-top:30px;
+  max-width:560px;
+  opacity:0;
+  transform:translateY(40px);
+  animation:fadeUp 1.2s ease forwards 1.3s;
+}
+
+/* BUTTONS */
+.hero-buttons{
+  margin-top:45px;
+  display:flex;
+  gap:22px;
+  opacity:0;
+  transform:translateY(40px);
+  animation:fadeUp 1.2s ease forwards 1.6s;
+}
+
+/* PRIMARY */
+.btn-primary{
+  padding:16px 48px;
+  border-radius:50px;
+  background:linear-gradient(135deg,#4caf50,#b2ff59);
+  color:#000;
+  font-weight:bold;
+  text-decoration:none;
+  transition:.4s;
+  box-shadow:0 0 25px rgba(124,252,0,.5);
+}
+.btn-primary:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 45px #7CFC00;
+}
+
+/* SECONDARY */
+.btn-outline{
+  padding:16px 44px;
+  border-radius:50px;
+  border:2px solid rgba(255,255,255,.6);
+  color:#fff;
+  text-decoration:none;
+  transition:.4s;
+}
+.btn-outline:hover{
+  transform:scale(1.12);
+  background:rgba(255,255,255,.1);
+}
+
+/* IMAGE */
+.hero-visual img{
+  width:450px;
+  opacity:0;
+  transform:translateX(140px) scale(.5);
+  animation:
+    imageEnter 1.6s cubic-bezier(.1,.9,.3,1) forwards 1.4s,
+    float 6s ease-in-out infinite 3s;
+  filter:drop-shadow(0 60px 70px rgba(0,0,0,.9));
+}
+
+/* ANIMATIONS */
+@keyframes bgCinema{
+  from{transform:scale(1)}
+  to{transform:scale(1.3)}
+}
+@keyframes titleReveal{
+  to{transform:translateY(0)}
+}
+@keyframes fadeUp{
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes imageEnter{
+  to{opacity:1;transform:translateX(0) scale(1)}
+}
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-35px)}
+  100%{transform:translateY(0)}
+}
+
+/* MOBILE PERFECT CENTER FIX ✅ */
+@media(max-width:900px){
+  .hero{height:100vh;}
+  .hero-content{
+    grid-template-columns:1fr;
+    padding:40px 20px;
+    text-align:center;
+    align-content:center;
+    justify-items:center;
+  }
+  .hero-text{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .hero-text h1{font-size:3rem;}
+  .hero-buttons{justify-content:center;flex-wrap:wrap;}
+  .hero-visual img{width:280px;margin-top:30px;}
+}
+
+ /* ================= HOME2 SECOND SECTION ================= */
+.home2-agritech{
+  padding:100px 20px;
+  background:linear-gradient(120deg,#e6f7e6,#f0fff0);
+  text-align:center;
+  overflow:hidden;
+}
+
+/* TITLE */
+.home2-title{
+  font-size:3rem;
+  color:#1b3b1a;
+  margin-bottom:10px;
+  opacity:0;
+  transform:translateY(50px);
+  transition:1s ease;
+}
+
+.home2-subtitle{
+  font-size:1.3rem;
+  color:#3c6b40;
+  margin-bottom:60px;
+  opacity:0;
+  transform:translateY(30px);
+  transition:1s ease 0.2s;
+}
+
+/* CARDS */
+.home2-cards{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+  perspective:1500px;
+}
+
+.home2-card{
+  width:280px;
+  background:#fff;
+  padding:40px 25px;
+  border-radius:25px;
+  box-shadow:0 20px 40px rgba(0,0,0,0.1);
+  opacity:0;
+  transform:translateY(80px) rotateX(20deg) scale(0.85);
+  transition:1s cubic-bezier(.68,-0.55,.27,1.55);
+  animation: floatCard 3s ease-in-out infinite alternate;
+}
+
+.home2-card span{
+  font-size:3rem;
+  display:block;
+  margin-bottom:15px;
+}
+
+.home2-card h3{
+  font-size:1.6rem;
+  color:#2a4d2a;
+  margin-bottom:10px;
+}
+
+.home2-card p{
+  font-size:14px;
+  color:#555;
+}
+
+/* HOVER EFFECT */
+.home2-card:hover{
+  transform:translateY(-15px) scale(1.08);
+  box-shadow:0 30px 60px rgba(0,0,0,0.25),
+             0 0 25px #9dff6c;
+  animation:none;
+}
+
+/* FLOATING */
+@keyframes floatCard{
+  from{ transform:translateY(0) scale(0.95); }
+  to{ transform:translateY(-12px) scale(1); }
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .home2-title{ font-size:2.2rem; }
+  .home2-subtitle{ font-size:1.1rem; }
+  .home2-card{
+    width:100%;
+    max-width:320px;
+    transform:none;
+    animation:none;
+  }
+}
+.home5-agritech{
+  position:relative;
+  width:100%;
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:#fff;
+}
+
+.home5-video{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+  filter: brightness(0.5);
+}
+
+.home5-overlay{
+  position:relative;
+  z-index:1;
+  max-width:800px;
+  padding:20px;
+}
+
+/* TITLE ANIMATION */
+.home5-title{
+  font-size:3rem;
+  margin-bottom:20px;
+  animation:floatBounce 3s ease-in-out infinite;
+}
+
+/* SUBTITLE ANIMATION */
+.home5-subtitle{
+  font-size:1.5rem;
+  margin-bottom:40px;
+  animation:slowPulse 2s ease-in-out infinite alternate;
+}
+
+/* BUTTON ANIMATION */
+.home5-btn{
+  display:inline-block;
+  padding:15px 35px;
+  background:#28a745;
+  border-radius:50px;
+  text-decoration:none;
+  color:#fff;
+  font-weight:600;
+  font-size:1rem;
+  animation:btnFloatGlow 2.5s ease-in-out infinite alternate;
+  transition:0.3s;
+}
+
+.home5-btn:hover{
+  transform:scale(1.1);
+  box-shadow:0 0 25px rgba(40,167,69,0.9);
+}
+
+/* ================= KEYFRAMES ================= */
+@keyframes floatBounce{
+  0% {transform:translateY(0);}
+  50% {transform:translateY(-15px);}
+  100% {transform:translateY(0);}
+}
+
+@keyframes slowPulse{
+  0% {transform:scale(1);}
+  50% {transform:scale(1.05);}
+  100% {transform:scale(1);}
+}
+
+@keyframes btnFloatGlow{
+  0% {transform:translateY(0) scale(1); box-shadow:0 0 10px rgba(40,167,69,0.5);}
+  50% {transform:translateY(-8px) scale(1.05); box-shadow:0 0 20px rgba(40,167,69,0.8);}
+  100% {transform:translateY(0) scale(1); box-shadow:0 0 10px rgba(40,167,69,0.5);}
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .home5-title{ font-size:2rem;}
+  .home5-subtitle{ font-size:1.2rem;}
+  .home5-btn{ padding:12px 28px; font-size:0.9rem;}
+}
+
+/* ================= HOME6 SECTION ================= */
+.home6-agritech{
+  padding:100px 20px;
+  background:#f0fff8;
+  overflow:hidden;
+}
+
+.home6-container{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:40px;
+}
+
+.home6-image{
+  flex:1;
+  position:relative;
+  max-width:500px;
+}
+
+.home6-image img{
+  width:100%;
+  border-radius:25px;
+  transform:scale(0.95);
+  animation:imgPop 1s forwards;
+}
+
+/* Floating leaves */
+.floating-leaf{
+  position:absolute;
+  font-size:2rem;
+  animation:leafFloat 6s ease-in-out infinite;
+}
+
+.leaf1{ top:10%; left:5%; animation-delay:0s;}
+.leaf2{ bottom:15%; right:10%; animation-delay:3s;}
+
+@keyframes leafFloat{
+  0% {transform:translateY(0) rotate(0deg);}
+  50% {transform:translateY(-20px) rotate(15deg);}
+  100% {transform:translateY(0) rotate(0deg);}
+}
+
+@keyframes imgPop{
+  0% {opacity:0; transform:scale(0.8);}
+  100% {opacity:1; transform:scale(1);}
+}
+
+/* Right content */
+.home6-content{
+  flex:1;
+  max-width:600px;
+}
+
+.home6-title{
+  font-size:2.8rem;
+  margin-bottom:20px;
+  opacity:0;
+  transform:translateX(-50px);
+  animation:titleSlide 1s forwards;
+}
+
+.home6-subtitle{
+  font-size:1.2rem;
+  margin-bottom:40px;
+  opacity:0;
+  transform:translateX(-30px);
+  animation:subtitleSlide 1s forwards 0.3s;
+}
+
+/* Cards */
+.home6-cards{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+}
+
+.home6-card{
+  flex:1 1 180px;
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  box-shadow:0 15px 35px rgba(0,0,0,0.1);
+  text-align:center;
+  opacity:0;
+  transform:translateY(50px);
+  animation:cardIn 0.8s forwards;
+}
+
+.home6-card span{
+  font-size:2.5rem;
+  display:block;
+  margin-bottom:10px;
+  animation:emojiBounce 2s ease-in-out infinite alternate;
+}
+
+.home6-card:nth-child(1){animation-delay:0.2s;}
+.home6-card:nth-child(2){animation-delay:0.4s;}
+.home6-card:nth-child(3){animation-delay:0.6s;}
+
+/* ================= KEYFRAMES ================= */
+@keyframes titleSlide{
+  0% {opacity:0; transform:translateX(-50px);}
+  100% {opacity:1; transform:translateX(0);}
+}
+
+@keyframes subtitleSlide{
+  0% {opacity:0; transform:translateX(-30px);}
+  100% {opacity:1; transform:translateX(0);}
+}
+
+@keyframes cardIn{
+  0% {opacity:0; transform:translateY(50px) scale(0.95);}
+  100% {opacity:1; transform:translateY(0) scale(1);}
+}
+
+@keyframes emojiBounce{
+  0%, 100% {transform:translateY(0);}
+  50% {transform:translateY(-8px);}
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .home6-container{ flex-direction:column; }
+  .home6-title{ font-size:2rem; }
+  .home6-subtitle{ font-size:1.1rem; }
+  .home6-card{ width:100%; max-width:300px; }
+  .home6-image{ max-width:100%; }
+}
+
+/* ================= HOME7 CLEAN REVIEW ================= */
+.home7-reviews{
+  padding:120px 20px;
+  background:linear-gradient(120deg,#e6f7e6,#f0fff0);
+  text-align:center;
+  overflow:hidden;
+}
+
+.home7-title{
+  font-size:2.8rem;
+  margin-bottom:10px;
+  opacity:0;
+  transform:translateY(40px);
+  animation:slideFadeIn 1s forwards;
+}
+
+.home7-subtitle{
+  font-size:1.3rem;
+  margin-bottom:50px;
+  opacity:0;
+  transform:translateY(20px);
+  animation:slideFadeIn 1s forwards 0.3s;
+}
+
+.home7-cards{
+  display:flex;
+  flex-direction:column;
+  gap:40px;
+  align-items:center;
+}
+
+.home7-card{
+  width:100%;
+  max-width:600px;
+  background:#fff;
+  padding:35px 25px;
+  border-radius:25px;
+  box-shadow:0 20px 50px rgba(0,0,0,0.1);
+  font-size:1.1rem;
+  line-height:1.6;
+  opacity:0;
+  transform:translateY(60px) scale(0.9);
+  transition:0.8s cubic-bezier(.68,-0.55,.27,1.55);
+  position:relative;
+  overflow:hidden;
+}
+
+/* Floating stars animation */
+.home7-stars{
+  margin-top:15px;
+  font-size:1.2rem;
+  display:inline-block;
+  animation:floatStars 2s ease-in-out infinite alternate;
+}
+
+@keyframes slideFadeIn{
+  0% {opacity:0; transform:translateY(40px);}
+  100% {opacity:1; transform:translateY(0);}
+}
+
+@keyframes floatStars{
+  0% {transform:translateY(0);}
+  50% {transform:translateY(-5px);}
+  100% {transform:translateY(0);}
+}
+
+/* Card hover effect */
+.home7-card:hover{
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 35px 70px rgba(0,0,0,0.2);
+}
+
+/* MOBILE FIX */
+@media(max-width:768px){
+  .home7-title{ font-size:2rem; }
+  .home7-subtitle{ font-size:1.1rem; }
+  .home7-card{ width:100%; max-width:350px; }
+}
+</style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+<div id="header-placeholder"></div>
+
+<!-- loader -->
+
+<!-- PAGE LOADER -->
+<div id="loader">
+  <div class="loader-content">
+    <h1>🌱 AGRICULTURE</h1>
+    <p>Loading Smart Agriculture Industry...</p>
+    <div class="loader-bar"></div>
+  </div>
+</div>
+
+
+<div class="hero-wrapper">
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+      <div class="hero-text">
+        <h1>
+          <span>INNOVATIVE</span>
+          <span>AGRI TECH</span>
+        </h1>
+        <p>
+          Driving the future of farming with smart drones,
+          automation, and AI-powered agriculture solutions.
+        </p>
+        <div class="hero-buttons">
+          <a href="4042.html" class="btn-primary">Explore Solutions</a>
+          <a href="4042.html" class="btn-outline">Watch Demo</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="drone1.webp" alt="Agri Drone">
+      </div>
+    </div>
+  </section>
+</div>
+
+<section class="home2-agritech">
+  <h2 class="home2-title">Smart AgriTech Solutions</h2>
+  <p class="home2-subtitle">
+    Powering modern farming with innovation & sustainability
+  </p>
+
+  <div class="home2-cards">
+    <div class="home2-card">
+      <span>🌱</span>
+      <h3>Soil Intelligence</h3>
+      <p>Real-time soil health monitoring with smart sensors.</p>
+    </div>
+
+    <div class="home2-card">
+      <span>🚜</span>
+      <h3>Automation</h3>
+      <p>AI-driven tools for efficient & productive farming.</p>
+    </div>
+
+    <div class="home2-card">
+      <span>📊</span>
+      <h3>Smart Analytics</h3>
+      <p>Data-based decisions for higher yield & lower risk.</p>
+    </div>
+  </div>
+</section>
+
+<section class="home5-agritech">
+  <!-- Background Video -->
+  <video class="home5-video" autoplay muted loop playsinline>
+    <source src="agriculture.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <!-- Overlay Content -->
+  <div class="home5-overlay">
+    <h2 class="home5-title">Revolutionizing Agriculture</h2>
+    <p class="home5-subtitle">Experience innovation in every farm field</p>
+    <a href="4042.html" class="home5-btn">Get Started</a>
+  </div>
+</section>
+
+<section class="home6-agritech">
+  <div class="home6-container">
+    <!-- Left side image -->
+    <div class="home6-image">
+      <img src="plant1.webp" alt="Agriculture Industry">
+      <div class="floating-leaf leaf1">🍃</div>
+      <div class="floating-leaf leaf2">🍃</div>
+    </div>
+
+    <!-- Right side content -->
+    <div class="home6-content">
+      <h2 class="home6-title">Advanced Crop Management</h2>
+      <p class="home6-subtitle">Optimizing yield and monitoring growth with smart technology</p>
+
+      <div class="home6-cards">
+        <div class="home6-card">
+          <span>📈</span>
+          <h3>Data Analytics</h3>
+          <p>Analyze crop performance to maximize output and reduce waste.</p>
+        </div>
+        <div class="home6-card">
+          <span>🌱</span>
+          <h3>Growth Monitoring</h3>
+          <p>Track plant health in real-time using IoT devices.</p>
+        </div>
+        <div class="home6-card">
+          <span>💡</span>
+          <h3>Smart Decisions</h3>
+          <p>Make informed choices for planting, irrigation, and harvesting.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home7-reviews">
+  <div class="home7-container">
+    <h2 class="home7-title">Customer Feedback</h2>
+    <p class="home7-subtitle">Hear how we are transforming modern agriculture</p>
+
+    <div class="home7-cards">
+      <div class="home7-card">
+        <p>"Smart AgriTech solutions improved our farm efficiency dramatically. Highly recommended!"</p>
+        <div class="home7-stars">⭐️⭐️⭐️⭐️⭐️</div>
+      </div>
+
+      <div class="home7-card">
+        <p>"The analytics tools and automation features have saved us time and increased yield."</p>
+        <div class="home7-stars">⭐️⭐️⭐️⭐️⭐️</div>
+      </div>
+
+      <div class="home7-card">
+        <p>"Real-time monitoring and insights help us make smarter decisions every day."</p>
+        <div class="home7-stars">⭐️⭐️⭐️⭐️⭐️</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<div id="footer-placeholder"></div>    
+
+<script>
+  // Load header
+  fetch('header2.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('header-placeholder').innerHTML = data;
+
+      // Header Interactions
+      const menuBtn = document.querySelector('.menu-btn');
+      const homeArrow = document.querySelector('.home-link span');
+
+      menuBtn?.addEventListener('click', () => {
+        document.getElementById('navBar').classList.toggle('active');
+      });
+
+      homeArrow?.addEventListener('click', (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const li = event.target.closest('li');
+        li.classList.toggle('show-submenu');
+      });
+    });
+
+  // Load footer
+  fetch('footer2.html')
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById('footer-placeholder').innerHTML = data;
+
+      // Subscribe button JS (after footer is loaded)
+      const subscribeBtn = document.getElementById('subscribeButton');
+      const emailInput = document.getElementById('newsletterEmail');
+      const emailError = document.getElementById('emailError');
+
+      subscribeBtn?.addEventListener('click', function(e) {
+        const email = emailInput.value.trim();
+        const valid = /^[a-zA-Z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+
+        if (valid.test(email)) {
+          // Redirect to 404error.html only if email is valid
+          window.location.href = '4042.html';
+        } else {
+          e.preventDefault();
+          emailError.style.display = 'block';
+          emailInput.style.border = '2px solid #ff7a00';
+        }
+      });
+
+      emailInput?.addEventListener('input', function() {
+        emailError.style.display = 'none';
+        emailInput.style.border = 'none';
+      });
+    });
+
+  // Animate service boxes on scroll
+  const serviceBoxes = document.querySelectorAll('.service-box');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, index) => {
+      if(entry.isIntersecting){
+        entry.target.style.animation = `fadeInUp 0.8s forwards`;
+        entry.target.style.animationDelay = `${index * 0.2}s`;
+      }
+    });
+  }, {threshold:0.2});
+  serviceBoxes.forEach(box => observer.observe(box));
+
+  // loader
+
+
+  function loading(){
+    document.body.style.overflow = "hidden";
+
+    setTimeout(() => {
+      const loader = document.getElementById("loader");
+      loader.style.opacity = "0";
+      loader.style.visibility = "hidden";
+      document.body.style.overflow = "auto";
+    }, 1500); // loader duration
+  }
+
+  window.addEventListener("load", loading);
+
+const home2Observer = new IntersectionObserver(entries=>{
+    entries.forEach((entry,index)=>{
+      if(entry.isIntersecting){
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = 'translateY(0) rotateX(0) scale(1)';
+      }
+    });
+  },{threshold:0.2});
+
+  document.querySelectorAll(
+    '.home2-title,.home2-subtitle,.home2-card'
+  ).forEach(el=>home2Observer.observe(el));
+
+  const reviewObserver = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.style.opacity = 1;
+      entry.target.style.transform = 'translateY(0) scale(1)';
+    }
+  });
+},{threshold:0.3});
+
+document.querySelectorAll('.home7-title,.home7-subtitle,.home7-card').forEach(el=>reviewObserver.observe(el));
+
+</script>
+
+</body>
+</html>
